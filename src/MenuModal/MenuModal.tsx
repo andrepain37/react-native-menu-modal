@@ -17,13 +17,18 @@ export function MenuModal<Scrollable extends boolean | undefined = undefined>({
   disableNativeModal,
   disablePortal,
   children,
+  refMenuModal,
   options,
   separatorStyle,
   disableDismissOnPress,
   activateOn = 'press',
   ...props
 }: MenuModalProps<Scrollable>) {
-  const controller = MenuModalController({ onPress, onLongPress });
+  const controller = MenuModalController({
+    onPress,
+    onLongPress,
+    refMenuModal,
+  });
   const overflow: 'hidden' | undefined = props.scrollable
     ? 'hidden'
     : undefined;
